@@ -1,14 +1,36 @@
 {
   "name": "ecommerce-veiculos-pipelines",
   "version": "1.0.0",
-  "description": "E-commerce de Veículos - ecommerce-veiculos-pipelines",
+  "description": "Workflows CI/CD e automação de documentação para E-commerce de Veículos",
   "main": "index.js",
   "scripts": {
-    "dev": "echo 'Configure dev script'",
-    "build": "echo 'Configure build script'",
-    "test": "echo 'Configure test script'"
+    "lint:workflows": "actionlint .github/workflows/*.yml",
+    "lint:yaml": "yamllint .github/",
+    "test:scripts": "python -m py_compile .github/scripts/*.py",
+    "docs:serve": "cd docs && mkdocs serve",
+    "docs:build": "cd docs && mkdocs build",
+    "validate:automation": "python .github/scripts/analyze-changes.py --validate"
   },
-  "keywords": ["ecommerce", "veiculos"],
-  "author": "",
-  "license": "ISC"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emingues-xx/ecommerce-veiculos-pipelines.git"
+  },
+  "keywords": [
+    "cicd",
+    "pipelines",
+    "github-actions",
+    "automation",
+    "documentation",
+    "claude-api",
+    "ecommerce"
+  ],
+  "author": "E-commerce Team",
+  "license": "ISC",
+  "devDependencies": {
+    "yamllint": "^1.0.0"
+  },
+  "dependencies": {
+    "anthropic": "^0.24.0",
+    "octokit": "^3.1.0"
+  }
 }
